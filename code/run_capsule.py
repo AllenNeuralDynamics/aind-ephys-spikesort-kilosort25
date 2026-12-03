@@ -143,7 +143,7 @@ def run() -> None:
             # create an empty result file (needed for pipeline)
             sorting_output_folder.mkdir(parents=True, exist_ok=True)
             error_file = sorting_output_folder / "error.txt"
-            error_file.write_text("Too many bad channels")
+            error_file.write_text(f"Could not load preprocessed recording: {e}")
             continue
 
         if recording.get_num_channels() < MIN_DRIFT_CHANNELS:
